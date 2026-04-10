@@ -1,0 +1,191 @@
+/* ============================================================
+   style.css — Student Management System Global Styles
+   ============================================================ */
+
+/* ---------- Variables ---------- */
+:root {
+  --primary:    #1a73e8;
+  --primary-dk: #0d47a1;
+  --sidebar-w:  260px;
+  --sidebar-bg: #1e2a4a;
+  --sidebar-txt:#c8d6f0;
+  --sidebar-act:#1a73e8;
+  --topbar-h:   60px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7fc; color: #333; margin: 0; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed; top: 0; left: 0;
+  width: var(--sidebar-w); height: 100vh;
+  background: var(--sidebar-bg);
+  overflow-y: auto; z-index: 1040;
+  transition: transform .3s;
+}
+.sidebar-brand {
+  display: flex; align-items: center; gap: .75rem;
+  padding: 1.25rem 1.5rem;
+  background: rgba(0,0,0,.2);
+  color: #fff; font-weight: 700; font-size: 1rem;
+  text-decoration: none;
+}
+.sidebar-brand i { font-size: 1.6rem; color: #5b9bd5; }
+.sidebar-brand span { line-height: 1.2; }
+.sidebar-brand small { font-weight: 400; font-size: .7rem; opacity: .7; display: block; }
+
+.sidebar-section {
+  font-size: .68rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .1em; color: #6b82a8;
+  padding: 1.2rem 1.5rem .4rem;
+}
+
+.sidebar-nav a {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem 1.5rem;
+  color: var(--sidebar-txt); text-decoration: none;
+  font-size: .9rem; transition: all .2s; border-left: 3px solid transparent;
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  border-left-color: var(--sidebar-act);
+}
+.sidebar-nav a.active { font-weight: 600; }
+.sidebar-nav a i { font-size: 1rem; width: 20px; text-align: center; }
+
+/* ---------- Main Content ---------- */
+.main-content {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+  transition: margin .3s;
+}
+
+/* ---------- Top Bar ---------- */
+.topbar {
+  height: var(--topbar-h);
+  background: #fff;
+  border-bottom: 1px solid #e0e7ef;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky; top: 0; z-index: 1030;
+}
+.topbar-title { font-size: 1.1rem; font-weight: 600; color: #1e2a4a; }
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+.topbar-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; border: 2px solid var(--primary);
+}
+.topbar-user { font-size: .85rem; font-weight: 600; }
+.topbar-role {
+  font-size: .7rem; padding: .2rem .5rem;
+  border-radius: 20px; font-weight: 600;
+}
+
+/* ---------- Page Content ---------- */
+.page-content { padding: 1.5rem; }
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.page-header h4 { font-weight: 700; color: #1e2a4a; margin: 0; }
+
+/* ---------- Stat Cards ---------- */
+.stat-card {
+  border-radius: 12px; border: none;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.stat-icon {
+  width: 56px; height: 56px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: #fff; flex-shrink: 0;
+}
+.stat-info .value { font-size: 1.75rem; font-weight: 700; line-height: 1; }
+.stat-info .label { font-size: .8rem; color: #6c757d; margin-top: .2rem; }
+
+/* ---------- Cards ---------- */
+.card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+.card-header {
+  background: #fff; border-bottom: 1px solid #e9ecef;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
+
+/* ---------- Tables ---------- */
+.table-wrapper { overflow-x: auto; }
+.table thead th {
+  background: #f8faff; font-size: .82rem;
+  text-transform: uppercase; letter-spacing: .05em;
+  color: #6b82a8; border-bottom: 2px solid #e0e7ef;
+  white-space: nowrap;
+}
+.table tbody tr:hover { background: #f0f4ff; }
+.table td { vertical-align: middle; font-size: .9rem; }
+
+/* ---------- Badge Grades ---------- */
+.grade-badge {
+  font-size: .78rem; padding: .3rem .6rem;
+  border-radius: 6px; font-weight: 700;
+}
+.grade-Ap  { background:#d1fae5; color:#065f46; }
+.grade-A   { background:#d1fae5; color:#047857; }
+.grade-Am  { background:#ecfdf5; color:#059669; }
+.grade-Bp  { background:#dbeafe; color:#1e40af; }
+.grade-B   { background:#dbeafe; color:#1d4ed8; }
+.grade-Bm  { background:#ede9fe; color:#5b21b6; }
+.grade-Cp  { background:#fef9c3; color:#854d0e; }
+.grade-C   { background:#fef9c3; color:#92400e; }
+.grade-D   { background:#ffedd5; color:#9a3412; }
+.grade-F   { background:#fee2e2; color:#991b1b; }
+
+/* ---------- Attendance Status ---------- */
+.badge-present { background:#d1fae5; color:#065f46; }
+.badge-absent  { background:#fee2e2; color:#991b1b; }
+
+/* ---------- Forms ---------- */
+.form-label { font-weight: 600; font-size: .88rem; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 .2rem rgba(26,115,232,.15);
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dk); border-color: var(--primary-dk); }
+
+/* ---------- Sidebar Toggle (mobile) ---------- */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+
+/* ---------- Pagination ---------- */
+.pagination .page-link { color: var(--primary); }
+.pagination .page-item.active .page-link {
+  background: var(--primary); border-color: var(--primary);
+}
+
+/* ---------- Profile Photo ---------- */
+.profile-photo {
+  width: 100px; height: 100px; border-radius: 50%;
+  object-fit: cover; border: 3px solid var(--primary);
+}
+.profile-photo-lg {
+  width: 140px; height: 140px; border-radius: 50%;
+  object-fit: cover; border: 4px solid var(--primary);
+}
+
+/* ---------- Misc ---------- */
+.text-primary { color: var(--primary) !important; }
+.bg-primary-soft { background: #e8f0fe; }
+.rounded-xl { border-radius: 16px; }
+.cursor-pointer { cursor: pointer; }
